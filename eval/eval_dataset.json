@@ -1,0 +1,9 @@
+[
+  {
+    "id": "sample-001",
+    "query": "示例评测问题：RTX 4070 显卡拆封通电后还能7天无理由退货吗？",
+    "intent": "compliance_audit",
+    "ground_truth_policy": "已拆封通电影响二次销售，不支持7天无理由退换，但享有保修政策。",
+    "target_doc_id": "policy_refund_gpu_01"
+  }
+]

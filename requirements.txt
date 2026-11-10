@@ -1,0 +1,42 @@
+# ============================================================
+# ecommerce_agentic_rag 依赖清单（Python 3.11）
+# 安装：pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+# ============================================================
+
+# ---------- 基础 ----------
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+numpy>=1.24.0,<2.3
+pandas>=2.0.0
+tqdm>=4.64.0
+requests>=2.28.0
+
+# ---------- 大模型调用（OpenAI 兼容协议：Qwen / DeepSeek / Kimi / GLM 均可）----------
+openai>=1.86.0,<2.0.0
+
+# ---------- Agent 编排（LangGraph + LangChain Core）----------
+langchain-core>=0.3.71,<0.4
+langchain-community>=0.3.27,<0.4
+langchain-text-splitters>=0.3.8,<0.4
+langchain-huggingface>=0.3.1,<0.4
+langgraph>=0.2.60,<0.7
+
+# ---------- 本地模型：Embedding(bge-small-zh) + Reranker(bge-reranker-base) ----------
+torch==2.6.0
+sentence-transformers>=3.0.0
+transformers>=4.40.0
+huggingface-hub>=0.33.4
+
+# ---------- 存储与检索 ----------
+neo4j>=5.18.0,<6.0
+pymilvus==2.5.11
+rank-bm25>=0.2.2
+jieba>=0.42.1
+
+# ---------- 评测（Step 6）----------
+llama-index-core>=0.12.0,<0.13
+llama-index-llms-openai-like>=0.3.0,<0.5
+
+# ---------- 交互界面与测试（Step 6）----------
+streamlit>=1.35.0
+pytest>=8.0.0

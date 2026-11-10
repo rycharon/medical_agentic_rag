@@ -1,0 +1,187 @@
+[
+  {
+    "id": "policy_gpu_standard",
+    "category": "独立显卡",
+    "name": "3C电脑独立显卡品类退换货及质保规范",
+    "warranty_months": 36,
+    "seven_day_return": {
+      "allowed": true,
+      "condition": "必须保证商品完好，未拆封、防伪一次性封条完整、金手指无上机插拔痕迹且无通电痕迹。",
+      "exclusions": [
+        "防伪封签破损或已被拆开（通电或拆封后不可逆影响二次销售）",
+        "显卡 PCIe 金手指有明显插拔划痕或金属挡板螺丝孔有安装咬合痕迹",
+        "已上机通电测试运行（通电芯片寿命与损耗不可逆）",
+        "用于高负荷挖矿、非家用计算导致核心结温过高氧化"
+      ]
+    },
+    "fifteen_day_exchange": {
+      "allowed": true,
+      "condition": "签收次日起15日内，经品牌官方售后服务站出具《性能故障检测单》（确认无外力损坏但存在花屏、点不亮、啸叫超标），可免费更换同型号良品或新品。"
+    },
+    "rma_rules": {
+      "personal_rma": "影驰、七彩虹、华硕ROG显卡均支持个人送保，消费者无需通过经销商，可直接在官网或微信公众号凭产品SN码报修寄修。",
+      "void_conditions": [
+        "私自拆解散热器或私换导热硅脂导致核心易碎贴破损",
+        "私自刷写非官方认证的超频第三方 VBIOS",
+        "因混用劣质第三方模组线或电源功率不足拉弧导致 12VHPWR 供电接口烧毁（属于人为外部原因拒保）",
+        "PCB板物理弯折碎裂、液体泼溅腐蚀"
+      ]
+    }
+  },
+  {
+    "id": "policy_laptop_standard",
+    "category": "笔记本电脑",
+    "name": "联想笔记本电脑整机售后三包及退换货合规规范",
+    "warranty_months": 24,
+    "seven_day_return": {
+      "allowed": true,
+      "condition": "主机未激活 Windows 操作系统与 Office 办公软件、机身及屏幕无划痕磨损、原厂包装及充电器完整无损。",
+      "exclusions": [
+        "已联网进入桌面激活 Windows 系统（完成OOBE向导即生成专属数字授权）",
+        "已登录个人微软账户激活预装的 Office 个人/家庭版（Office激活属于虚拟数字资产变现，不可逆，法律明确不支持退货）",
+        "私自加装SSD/内存导致原厂易碎标撕裂或内部主板划伤",
+        "外壳A面划伤、屏幕有指纹或键盘打油"
+      ]
+    },
+    "fifteen_day_exchange": {
+      "allowed": true,
+      "condition": "15日内出现非人为原因性能故障（如屏幕出现3个以上坏点、主板无法开机、开机风扇异响），出具官方检测报告免费更换整机。"
+    },
+    "rma_rules": {
+      "personal_rma": "全国联想官方客户服务中心联保，主要部件（主板、CPU、屏幕、显卡）质保2年，内置电池与电源适配器质保1年。",
+      "void_conditions": [
+        "键盘进液、水杯打翻导致主板受潮（主板受潮指示贴变红）",
+        "使用非原装未经认证的劣质 PD 充电宝反向高压击穿主板 Type-C 芯片"
+      ]
+    }
+  },
+  {
+    "id": "policy_apple_standard",
+    "category": "笔记本电脑",
+    "name": "Apple 设备售后三包与退换货合规条款",
+    "warranty_months": 12,
+    "seven_day_return": {
+      "allowed": true,
+      "condition": "商品完好配件齐全，且必须通过系统设置抹掉全部内容和设置，并关闭“查找我的 Mac” (Find My) 及彻底解绑 Apple ID。",
+      "exclusions": [
+        "未退出 iCloud / 未关闭“查找”功能（设备处于防盗激活锁锁定状态，直接拒收）",
+        "机身外壳存在凹陷、摔伤划痕",
+        "激光雕刻定制铭文机型无质量问题不支持退换"
+      ]
+    },
+    "fifteen_day_exchange": {
+      "allowed": true,
+      "condition": "出现国家三包规定内的性能故障，经 Apple Store 直营店 Genius Bar 或官方授权服务商 (AASP) 确认，15日内退换。"
+    },
+    "rma_rules": {
+      "personal_rma": "可直接在 Apple 官网预约 Apple Store 或邮寄维修，国内主要部件享2年质保。",
+      "void_conditions": [
+        "机器内部液触指示器 (LCI) 变红变色",
+        "非官方授权网点私拆改装"
+      ]
+    }
+  },
+  {
+    "id": "policy_cpu_standard",
+    "category": "台式机处理器",
+    "name": "盒装 CPU 处理器退换货与质保细则",
+    "warranty_months": 36,
+    "seven_day_return": {
+      "allowed": true,
+      "condition": "外包装一次性透明易撕封条完好，盒装序列号与内部防静电泡壳一致，未拆封、未涂抹硅脂、未上机。",
+      "exclusions": [
+        "外包装封条已切开或撕毁",
+        "金属顶盖有散热器扣具压痕或涂抹过导热硅脂残留",
+        "PCB 基板边缘有磕碰或电容掉件"
+      ]
+    },
+    "fifteen_day_exchange": {
+      "allowed": true,
+      "condition": "15日内上机无法通过主板自检（排除主板 BIOS 固件过旧未更新支持问题），凭售后检测报告换新。"
+    },
+    "rma_rules": {
+      "personal_rma": "Intel 与 AMD 盒装正品均支持凭 CPU 顶盖与包装盒序列号个人申请 RMA 寄修换新服务。",
+      "void_conditions": [
+        "加压超频导致核心击穿烧焦",
+        "自行开盖更换液金 (Delid) 破坏原厂封装",
+        "针脚弯折（针脚属于外观物理损坏范畴）"
+      ]
+    }
+  },
+  {
+    "id": "policy_psu_standard",
+    "category": "机箱电源",
+    "name": "机箱电源品类质保与线材安全合规政策",
+    "warranty_months": 120,
+    "seven_day_return": {
+      "allowed": true,
+      "condition": "包装塑封膜未拆，线材扎带未解绑，未安装螺丝，无通电痕迹。",
+      "exclusions": [
+        "已固定上机（螺丝孔有咬合划漆痕迹）",
+        "模组线已插拔使用"
+      ]
+    },
+    "fifteen_day_exchange": {
+      "allowed": true,
+      "condition": "15日内出现通电跳闸、风扇异响、无 12V 供电输出，免费更换新品。"
+    },
+    "rma_rules": {
+      "personal_rma": "海韵、振华全模组电源提供长达 10 年免费质保换新服务，支持个人送保。",
+      "void_conditions": [
+        "混用不同品牌/不同型号的第三方非原厂模组线导致电源与显卡/主板引脚反接烧毁（严重警告：各品牌模组接口线序不同，混用线烧毁一律拒保）",
+        "私自拆解电源外壳破坏高压绝缘防拆贴"
+      ]
+    }
+  },
+  {
+    "id": "policy_cooler_standard",
+    "category": "散热器",
+    "name": "一体式水冷散热器漏液整机硬件包赔政策",
+    "warranty_months": 60,
+    "seven_day_return": {
+      "allowed": true,
+      "condition": "未拆封未安装，冷头保护盖与原厂预涂硅脂完好，风扇未拧螺丝。",
+      "exclusions": [
+        "冷排鳍片倒刺变形",
+        "预涂硅脂已被擦掉或有压痕"
+      ]
+    },
+    "fifteen_day_exchange": {
+      "allowed": true,
+      "condition": "15日内出现水泵空转不转、ARGB灯珠不亮、严重共振异响，免费换新。"
+    },
+    "rma_rules": {
+      "personal_rma": "瓦尔基里等品牌提供 5 年质保，且官方提供漏液赔付保障。",
+      "void_conditions": [
+        "漏液理赔流程说明：发生漏液必须保持第一案发现场，严禁自行擦拭通电，连同受损的主板、显卡一同寄回品牌实验室定损，按原件折旧市场价直接赔付受损硬件。",
+        "私自拽拉切割引热水管或拆解水泵腔体一律不予理赔"
+      ]
+    }
+  },
+  {
+    "id": "policy_general_hardware",
+    "category": "电脑配件通用",
+    "name": "3C电脑配件（主板/内存）通用售后质保规范",
+    "warranty_months": 36,
+    "seven_day_return": {
+      "allowed": true,
+      "condition": "未拆封未上机，包装齐全，静电袋防撕标完整。",
+      "exclusions": [
+        "主板 CPU 插槽保护盖已取下且针脚有弯折倒针",
+        "内存金手指有明显咬合划痕"
+      ]
+    },
+    "fifteen_day_exchange": {
+      "allowed": true,
+      "condition": "15日内经官方检测存在电气性能故障可换新。"
+    },
+    "rma_rules": {
+      "personal_rma": "华硕、微星主板及海盗船内存均支持个人送保，主板注册后享首年以换代修。",
+      "void_conditions": [
+        "主板 PCB 划线断线",
+        "针脚人为弯折",
+        "进水受潮腐蚀"
+      ]
+    }
+  }
+]

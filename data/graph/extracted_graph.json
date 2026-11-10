@@ -1,0 +1,422 @@
+{
+  "nodes": {
+    "products": [
+      {
+        "id": "prod_gpu_4070",
+        "name": "GeForce RTX 4070 12G 独立显卡",
+        "category": "独立显卡",
+        "brand": "NVIDIA / 影驰",
+        "price": 4799,
+        "specs": {
+          "vram": "12GB GDDR6X",
+          "tdp": "200W",
+          "interface": "PCIe 4.0 x16",
+          "recommended_power": "650W",
+          "dimensions": "298 x 118 x 42 mm"
+        },
+        "sn_prefix": "GPU4070-2024",
+        "warranty_years": 3,
+        "policy_id": "policy_gpu_standard"
+      },
+      {
+        "id": "prod_gpu_4090",
+        "name": "GeForce RTX 4090 24G 旗舰显卡",
+        "category": "独立显卡",
+        "brand": "NVIDIA / 华硕ROG",
+        "price": 14999,
+        "specs": {
+          "vram": "24GB GDDR6X",
+          "tdp": "450W",
+          "interface": "PCIe 4.0 x16",
+          "recommended_power": "1000W",
+          "dimensions": "357 x 149 x 70 mm"
+        },
+        "sn_prefix": "GPU4090-2024",
+        "warranty_years": 3,
+        "policy_id": "policy_gpu_standard"
+      },
+      {
+        "id": "prod_cpu_14700k",
+        "name": "Intel 酷睿 i7-14700K 盒装处理器",
+        "category": "台式机处理器",
+        "brand": "Intel",
+        "price": 2899,
+        "specs": {
+          "cores": "20核28线程 (8P+12E)",
+          "max_frequency": "5.6GHz",
+          "socket": "LGA1700",
+          "tdp": "125W-253W",
+          "integrated_graphics": "Intel UHD 770"
+        },
+        "sn_prefix": "CPU147K-2024",
+        "warranty_years": 3,
+        "policy_id": "policy_cpu_standard"
+      },
+      {
+        "id": "prod_laptop_y9000p",
+        "name": "联想 拯救者 Y9000P 2024 游戏本",
+        "category": "笔记本电脑",
+        "brand": "联想 (Lenovo)",
+        "price": 9999,
+        "specs": {
+          "cpu": "Intel i9-14900HX",
+          "gpu": "RTX 4060 8G (140W满功耗)",
+          "ram": "32GB DDR5 5600MHz",
+          "ssd": "1TB PCIe 4.0 SSD",
+          "screen": "16英寸 2.5K 240Hz 500nits"
+        },
+        "sn_prefix": "LAP-Y9000P-2024",
+        "warranty_years": 2,
+        "policy_id": "policy_laptop_standard"
+      },
+      {
+        "id": "prod_laptop_macbook16",
+        "name": "Apple MacBook Pro 16英寸 (M3 Max)",
+        "category": "笔记本电脑",
+        "brand": "Apple",
+        "price": 27999,
+        "specs": {
+          "soc": "Apple M3 Max (16核CPU/40核GPU)",
+          "ram": "48GB 统一内存",
+          "ssd": "1TB 固态硬盘",
+          "screen": "16.2英寸 Liquid 视网膜 XDR (120Hz ProMotion)"
+        },
+        "sn_prefix": "APPLE-MBP16-2024",
+        "warranty_years": 1,
+        "policy_id": "policy_apple_standard"
+      },
+      {
+        "id": "prod_phone_mi14u",
+        "name": "小米 14 Ultra 16GB+512GB 智能手机",
+        "category": "智能手机",
+        "brand": "小米 (Xiaomi)",
+        "price": 6499,
+        "specs": {
+          "soc": "高通骁龙 8 Gen 3",
+          "screen": "6.73英寸 2K OLED (1-120Hz LTPO)",
+          "camera": "徕卡全焦段四摄 1英寸大底 LYT-900",
+          "battery": "5300mAh / 90W有线 / 80W无线"
+        },
+        "sn_prefix": "PH-MI14U-2024",
+        "warranty_years": 1,
+        "policy_id": "policy_phone_standard"
+      },
+      {
+        "id": "prod_monitor_oled32",
+        "name": "ROG 超神 32英寸 4K 240Hz QD-OLED 电竞显示器",
+        "category": "电脑显示器",
+        "brand": "华硕ROG",
+        "price": 8999,
+        "specs": {
+          "resolution": "3840 x 2160 (4K)",
+          "refresh_rate": "240Hz",
+          "panel": "第三代 QD-OLED",
+          "response_time": "0.03ms GTG",
+          "ports": "DP 1.4, HDMI 2.1 x2, Type-C 90W"
+        },
+        "sn_prefix": "MON-ROG32-2024",
+        "warranty_years": 3,
+        "policy_id": "policy_monitor_standard"
+      }
+    ],
+    "categories": [
+      "台式机处理器",
+      "笔记本电脑",
+      "电脑显示器",
+      "智能手机",
+      "独立显卡"
+    ],
+    "brands": [
+      "NVIDIA",
+      "小米 (Xiaomi)",
+      "Apple",
+      "华硕ROG",
+      "Intel",
+      "联想 (Lenovo)"
+    ],
+    "policies": [
+      {
+        "id": "policy_gpu_standard",
+        "title": "3C电脑独立显卡退换货及售后保修规范",
+        "category": "独立显卡",
+        "warranty_months": 36,
+        "seven_day_return": true
+      },
+      {
+        "id": "policy_laptop_standard",
+        "title": "联想笔记本电脑售后三包及合规退货细则",
+        "category": "笔记本电脑",
+        "warranty_months": 24,
+        "seven_day_return": true
+      },
+      {
+        "id": "policy_apple_standard",
+        "title": "Apple Mac 设备售后三包与 AppleCare+ 服务条款",
+        "category": "笔记本电脑",
+        "warranty_months": 12,
+        "seven_day_return": true
+      },
+      {
+        "id": "policy_phone_standard",
+        "title": "智能手机品类三包政策及退换货合规规则",
+        "category": "智能手机",
+        "warranty_months": 12,
+        "seven_day_return": true
+      },
+      {
+        "id": "policy_cpu_standard",
+        "title": "盒装电脑 CPU 处理器退换货与质保细则",
+        "category": "台式机处理器",
+        "warranty_months": 36,
+        "seven_day_return": true
+      }
+    ],
+    "conditions": [
+      "机身进液受潮",
+      "外壳出现凹痕、摔裂或屏幕划痕",
+      "主机未激活 Windows 操作系统与 Office 办公软件、机身及屏幕无划痕",
+      "防伪封签破损或已被拆开",
+      "已激活机身预装的 Office 个人/家庭版（Office激活属于虚拟数字资产变现，不可逆）",
+      "必须未拆封、未撕毁防伪封签、金手指无上机插拔痕迹、无通电痕迹且包装附件齐全。",
+      "未退出 iCloud / 未关闭“查找”功能（设备处于激活锁锁定状态）",
+      "显卡金手指有划痕或螺丝孔有安装咬合痕迹",
+      "已上机通电测试",
+      "原厂塑料密封贴纸完整无损，盒装序列号与内部防静电泡壳一致，未拆封未上机。",
+      "手机包装原装封膜完整；若已拆封，机身屏幕无划痕、已解绑账号与密码锁、累计通话时长",
+      "已联网激活 Windows 系统或绑定激活个人微软账户",
+      "屏幕或摄像头保护镜片有轻微划痕磨损",
+      "PCB基板边缘有磕碰凹陷",
+      "屏幕、A面金属外壳有划痕划伤",
+      "顶盖涂抹过导热硅脂或有散热扣具压痕",
+      "用于高负荷挖矿或非家用计算导致核心烧毁",
+      "已绑定小米账号/云服务且未注销退出（存在防盗ID锁）",
+      "商品完好，配件齐全，且必须通过系统设置抹掉全部内容和设置，并关闭“查找我的 Ma",
+      "定制礼盒版附件（如保护壳、限量卡片）缺失",
+      "外包装一次性封条已被切开或撕毁",
+      "激光雕刻定制机型（如定制镌刻铭文，无质量问题不支持退货）",
+      "机身贴纸撕毁或螺丝有拆封防拆标破损（私自加装SSD/内存导致原厂标撕裂）"
+    ]
+  },
+  "relationships": [
+    {
+      "source": "policy_gpu_standard",
+      "rel": "REQUIRES_CONDITION",
+      "target": "必须未拆封、未撕毁防伪封签、金手指无上机插拔痕迹、无通电痕迹且包装附件齐全。"
+    },
+    {
+      "source": "policy_gpu_standard",
+      "rel": "EXCLUDES_CONDITION",
+      "target": "防伪封签破损或已被拆开"
+    },
+    {
+      "source": "policy_gpu_standard",
+      "rel": "EXCLUDES_CONDITION",
+      "target": "显卡金手指有划痕或螺丝孔有安装咬合痕迹"
+    },
+    {
+      "source": "policy_gpu_standard",
+      "rel": "EXCLUDES_CONDITION",
+      "target": "已上机通电测试"
+    },
+    {
+      "source": "policy_gpu_standard",
+      "rel": "EXCLUDES_CONDITION",
+      "target": "用于高负荷挖矿或非家用计算导致核心烧毁"
+    },
+    {
+      "source": "policy_laptop_standard",
+      "rel": "REQUIRES_CONDITION",
+      "target": "主机未激活 Windows 操作系统与 Office 办公软件、机身及屏幕无划痕"
+    },
+    {
+      "source": "policy_laptop_standard",
+      "rel": "EXCLUDES_CONDITION",
+      "target": "已联网激活 Windows 系统或绑定激活个人微软账户"
+    },
+    {
+      "source": "policy_laptop_standard",
+      "rel": "EXCLUDES_CONDITION",
+      "target": "已激活机身预装的 Office 个人/家庭版（Office激活属于虚拟数字资产变现，不可逆）"
+    },
+    {
+      "source": "policy_laptop_standard",
+      "rel": "EXCLUDES_CONDITION",
+      "target": "机身贴纸撕毁或螺丝有拆封防拆标破损（私自加装SSD/内存导致原厂标撕裂）"
+    },
+    {
+      "source": "policy_laptop_standard",
+      "rel": "EXCLUDES_CONDITION",
+      "target": "屏幕、A面金属外壳有划痕划伤"
+    },
+    {
+      "source": "policy_apple_standard",
+      "rel": "REQUIRES_CONDITION",
+      "target": "商品完好，配件齐全，且必须通过系统设置抹掉全部内容和设置，并关闭“查找我的 Ma"
+    },
+    {
+      "source": "policy_apple_standard",
+      "rel": "EXCLUDES_CONDITION",
+      "target": "未退出 iCloud / 未关闭“查找”功能（设备处于激活锁锁定状态）"
+    },
+    {
+      "source": "policy_apple_standard",
+      "rel": "EXCLUDES_CONDITION",
+      "target": "外壳出现凹痕、摔裂或屏幕划痕"
+    },
+    {
+      "source": "policy_apple_standard",
+      "rel": "EXCLUDES_CONDITION",
+      "target": "激光雕刻定制机型（如定制镌刻铭文，无质量问题不支持退货）"
+    },
+    {
+      "source": "policy_phone_standard",
+      "rel": "REQUIRES_CONDITION",
+      "target": "手机包装原装封膜完整；若已拆封，机身屏幕无划痕、已解绑账号与密码锁、累计通话时长"
+    },
+    {
+      "source": "policy_phone_standard",
+      "rel": "EXCLUDES_CONDITION",
+      "target": "已绑定小米账号/云服务且未注销退出（存在防盗ID锁）"
+    },
+    {
+      "source": "policy_phone_standard",
+      "rel": "EXCLUDES_CONDITION",
+      "target": "屏幕或摄像头保护镜片有轻微划痕磨损"
+    },
+    {
+      "source": "policy_phone_standard",
+      "rel": "EXCLUDES_CONDITION",
+      "target": "机身进液受潮"
+    },
+    {
+      "source": "policy_phone_standard",
+      "rel": "EXCLUDES_CONDITION",
+      "target": "定制礼盒版附件（如保护壳、限量卡片）缺失"
+    },
+    {
+      "source": "policy_cpu_standard",
+      "rel": "REQUIRES_CONDITION",
+      "target": "原厂塑料密封贴纸完整无损，盒装序列号与内部防静电泡壳一致，未拆封未上机。"
+    },
+    {
+      "source": "policy_cpu_standard",
+      "rel": "EXCLUDES_CONDITION",
+      "target": "外包装一次性封条已被切开或撕毁"
+    },
+    {
+      "source": "policy_cpu_standard",
+      "rel": "EXCLUDES_CONDITION",
+      "target": "顶盖涂抹过导热硅脂或有散热扣具压痕"
+    },
+    {
+      "source": "policy_cpu_standard",
+      "rel": "EXCLUDES_CONDITION",
+      "target": "PCB基板边缘有磕碰凹陷"
+    },
+    {
+      "source": "prod_gpu_4070",
+      "rel": "BELONGS_TO_CATEGORY",
+      "target": "独立显卡"
+    },
+    {
+      "source": "prod_gpu_4070",
+      "rel": "MANUFACTURED_BY",
+      "target": "NVIDIA"
+    },
+    {
+      "source": "prod_gpu_4070",
+      "rel": "GOVERNED_BY",
+      "target": "policy_gpu_standard"
+    },
+    {
+      "source": "prod_gpu_4090",
+      "rel": "BELONGS_TO_CATEGORY",
+      "target": "独立显卡"
+    },
+    {
+      "source": "prod_gpu_4090",
+      "rel": "MANUFACTURED_BY",
+      "target": "NVIDIA"
+    },
+    {
+      "source": "prod_gpu_4090",
+      "rel": "GOVERNED_BY",
+      "target": "policy_gpu_standard"
+    },
+    {
+      "source": "prod_cpu_14700k",
+      "rel": "BELONGS_TO_CATEGORY",
+      "target": "台式机处理器"
+    },
+    {
+      "source": "prod_cpu_14700k",
+      "rel": "MANUFACTURED_BY",
+      "target": "Intel"
+    },
+    {
+      "source": "prod_cpu_14700k",
+      "rel": "GOVERNED_BY",
+      "target": "policy_cpu_standard"
+    },
+    {
+      "source": "prod_laptop_y9000p",
+      "rel": "BELONGS_TO_CATEGORY",
+      "target": "笔记本电脑"
+    },
+    {
+      "source": "prod_laptop_y9000p",
+      "rel": "MANUFACTURED_BY",
+      "target": "联想 (Lenovo)"
+    },
+    {
+      "source": "prod_laptop_y9000p",
+      "rel": "GOVERNED_BY",
+      "target": "policy_laptop_standard"
+    },
+    {
+      "source": "prod_laptop_macbook16",
+      "rel": "BELONGS_TO_CATEGORY",
+      "target": "笔记本电脑"
+    },
+    {
+      "source": "prod_laptop_macbook16",
+      "rel": "MANUFACTURED_BY",
+      "target": "Apple"
+    },
+    {
+      "source": "prod_laptop_macbook16",
+      "rel": "GOVERNED_BY",
+      "target": "policy_apple_standard"
+    },
+    {
+      "source": "prod_phone_mi14u",
+      "rel": "BELONGS_TO_CATEGORY",
+      "target": "智能手机"
+    },
+    {
+      "source": "prod_phone_mi14u",
+      "rel": "MANUFACTURED_BY",
+      "target": "小米 (Xiaomi)"
+    },
+    {
+      "source": "prod_phone_mi14u",
+      "rel": "GOVERNED_BY",
+      "target": "policy_phone_standard"
+    },
+    {
+      "source": "prod_monitor_oled32",
+      "rel": "BELONGS_TO_CATEGORY",
+      "target": "电脑显示器"
+    },
+    {
+      "source": "prod_monitor_oled32",
+      "rel": "MANUFACTURED_BY",
+      "target": "华硕ROG"
+    },
+    {
+      "source": "prod_monitor_oled32",
+      "rel": "GOVERNED_BY",
+      "target": "policy_monitor_standard"
+    }
+  ]
+}

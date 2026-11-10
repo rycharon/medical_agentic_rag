@@ -1,0 +1,23 @@
+# 密钥
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Docker 持久化数据
+volumes/
+
+# 本地模型缓存 / 运行产物
+models/
+*.log
+eval/evaluation_report.md
+
+# 旧版本归档（仅本地参考）
+_archive/
+
+# IDE
+.vscode/
+.idea/

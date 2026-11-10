@@ -1,0 +1,68 @@
+:START_ID,:END_ID,:TYPE,note
+prod_gpu_4070,cat_独立显卡,BELONGS_TO_CATEGORY,品类归属
+prod_gpu_4070,brand_影驰 (Galaxy),MADE_BY,品牌归属
+prod_gpu_4070,policy_gpu_standard,GOVERNED_BY,适用售后条款
+prod_gpu_4080s,cat_独立显卡,BELONGS_TO_CATEGORY,品类归属
+prod_gpu_4080s,brand_七彩虹 (Colorful),MADE_BY,品牌归属
+prod_gpu_4080s,policy_gpu_standard,GOVERNED_BY,适用售后条款
+prod_gpu_4090,cat_独立显卡,BELONGS_TO_CATEGORY,品类归属
+prod_gpu_4090,brand_华硕ROG (ASUS),MADE_BY,品牌归属
+prod_gpu_4090,policy_gpu_standard,GOVERNED_BY,适用售后条款
+prod_cpu_14700k,cat_台式机处理器,BELONGS_TO_CATEGORY,品类归属
+prod_cpu_14700k,brand_Intel,MADE_BY,品牌归属
+prod_cpu_14700k,policy_cpu_standard,GOVERNED_BY,适用售后条款
+prod_cpu_7800x3d,cat_台式机处理器,BELONGS_TO_CATEGORY,品类归属
+prod_cpu_7800x3d,brand_AMD,MADE_BY,品牌归属
+prod_cpu_7800x3d,policy_cpu_standard,GOVERNED_BY,适用售后条款
+prod_mb_b760m,cat_电脑主板,BELONGS_TO_CATEGORY,品类归属
+prod_mb_b760m,brand_华硕 (ASUS),MADE_BY,品牌归属
+prod_mb_b760m,policy_general_hardware,GOVERNED_BY,适用售后条款
+prod_mb_b650m,cat_电脑主板,BELONGS_TO_CATEGORY,品类归属
+prod_mb_b650m,brand_微星 (MSI),MADE_BY,品牌归属
+prod_mb_b650m,policy_general_hardware,GOVERNED_BY,适用售后条款
+prod_psu_650w,cat_机箱电源,BELONGS_TO_CATEGORY,品类归属
+prod_psu_650w,brand_长城 (GreatWall),MADE_BY,品牌归属
+prod_psu_650w,policy_psu_standard,GOVERNED_BY,适用售后条款
+prod_psu_850w,cat_机箱电源,BELONGS_TO_CATEGORY,品类归属
+prod_psu_850w,brand_海韵 (Seasonic),MADE_BY,品牌归属
+prod_psu_850w,policy_psu_standard,GOVERNED_BY,适用售后条款
+prod_psu_1000w,cat_机箱电源,BELONGS_TO_CATEGORY,品类归属
+prod_psu_1000w,brand_振华 (Super Flower),MADE_BY,品牌归属
+prod_psu_1000w,policy_psu_standard,GOVERNED_BY,适用售后条款
+prod_ram_ddr5_6000,cat_内存条,BELONGS_TO_CATEGORY,品类归属
+prod_ram_ddr5_6000,brand_美商海盗船 (Corsair),MADE_BY,品牌归属
+prod_ram_ddr5_6000,policy_general_hardware,GOVERNED_BY,适用售后条款
+prod_cooler_360,cat_散热器,BELONGS_TO_CATEGORY,品类归属
+prod_cooler_360,brand_瓦尔基里 (VALKYRIE),MADE_BY,品牌归属
+prod_cooler_360,policy_cooler_standard,GOVERNED_BY,适用售后条款
+prod_laptop_y9000p,cat_笔记本电脑,BELONGS_TO_CATEGORY,品类归属
+prod_laptop_y9000p,brand_联想 (Lenovo),MADE_BY,品牌归属
+prod_laptop_y9000p,policy_laptop_standard,GOVERNED_BY,适用售后条款
+prod_laptop_macbook16,cat_笔记本电脑,BELONGS_TO_CATEGORY,品类归属
+prod_laptop_macbook16,brand_Apple,MADE_BY,品牌归属
+prod_laptop_macbook16,policy_apple_standard,GOVERNED_BY,适用售后条款
+prod_phone_mi14u,cat_智能手机,BELONGS_TO_CATEGORY,品类归属
+prod_phone_mi14u,brand_小米 (Xiaomi),MADE_BY,品牌归属
+prod_phone_mi14u,policy_phone_standard,GOVERNED_BY,适用售后条款
+prod_cpu_14700k,spec_socket_lga1700,HAS_SPEC,需要LGA1700插槽
+prod_cpu_7800x3d,spec_socket_am5,HAS_SPEC,需要AM5插槽
+prod_mb_b760m,spec_socket_lga1700,HAS_SPEC,支持LGA1700插槽
+prod_mb_b650m,spec_socket_am5,HAS_SPEC,支持AM5插槽
+prod_mb_b760m,spec_ram_ddr5,HAS_SPEC,支持DDR5内存
+prod_mb_b650m,spec_ram_ddr5,HAS_SPEC,支持DDR5内存
+prod_ram_ddr5_6000,spec_ram_ddr5,HAS_SPEC,DDR5规格
+prod_cpu_14700k,prod_mb_b760m,COMPATIBLE_WITH,同为LGA1700架构完美兼容
+prod_cpu_7800x3d,prod_mb_b650m,COMPATIBLE_WITH,同为AM5架构完美兼容
+prod_cpu_14700k,prod_cooler_360,COMPATIBLE_WITH,253W功耗建议搭配360水冷
+prod_mb_b760m,prod_ram_ddr5_6000,COMPATIBLE_WITH,支持一键XMP开启6000MHz
+prod_gpu_4070,prod_psu_650w,REQUIRES_POWER,额定功耗推荐650W
+prod_gpu_4080s,prod_psu_850w,REQUIRES_POWER,额定功耗推荐850W ATX3.0
+prod_gpu_4090,prod_psu_1000w,REQUIRES_POWER,瞬态峰值高建议1000W原生接口
+policy_gpu_standard,cond_unopened,REQUIRES_CONDITION,7天无理由退货必须未拆封
+policy_gpu_standard,cond_powered_on,EXCLUDES_CONDITION,通电上机直接不可退货
+policy_gpu_standard,cond_goldfinger_scratch,EXCLUDES_CONDITION,有划痕不予退货
+policy_gpu_standard,cond_personal_rma,PROVIDES_SERVICE,支持个人送保
+policy_laptop_standard,cond_unopened,REQUIRES_CONDITION,未拆封支持退货
+policy_laptop_standard,cond_act_os_office,EXCLUDES_CONDITION,激活系统或Office严禁退货
+policy_psu_standard,cond_cable_burn,EXCLUDES_CONDITION,混用线材烧毁拒保
+policy_cooler_standard,cond_cooler_leak,PROVIDES_SERVICE,原厂缺陷漏液包赔硬件
