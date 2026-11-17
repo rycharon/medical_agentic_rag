@@ -7,7 +7,7 @@ from transformers import AutoTokenizer
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 
 # 使用筛选后的文件，因为它是后面准备入库的数据。
-INPUT_FILE = PROJECT_DIR / "data/processed/textbooks/chunks_c600_o80_v1_filtered.jsonl"
+INPUT_FILE = PROJECT_DIR / "data/processed/textbooks/chunks_c500_o80_v2_filtered.jsonl"
 
 # 这里要和后续实际使用的 Embedding 模型保持一致。
 MODEL_NAME = "BAAI/bge-small-zh-v1.5"

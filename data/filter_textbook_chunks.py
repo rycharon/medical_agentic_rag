@@ -10,12 +10,12 @@ PROJECT_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_DIR / "data/processed/textbooks"
 
 # 输入：上一步生成的完整分块文件。
-INPUT_FILE = DATA_DIR / "chunks_c600_o80_v1.jsonl"
+INPUT_FILE = DATA_DIR / "chunks_c500_o80_v2.jsonl"
 
 # 输出：保留的文本块和排除记录。
 # 使用新的文件名，保留上一步的完整分块结果。
-KEPT_FILE = DATA_DIR / "chunks_c600_o80_v1_filtered.jsonl"
-EXCLUDED_FILE = DATA_DIR / "chunks_c600_o80_v1_excluded.jsonl"
+KEPT_FILE = DATA_DIR / "chunks_c500_o80_v2_filtered.jsonl"
+EXCLUDED_FILE = DATA_DIR / "chunks_c500_o80_v2_excluded.jsonl"
 
 
 # ============================================================

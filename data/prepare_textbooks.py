@@ -23,7 +23,7 @@ INPUT_FILE = (
 OUTPUT_DIR = PROJECT_DIR / "data/processed/textbooks"
 
 # 将参数集中放在这里，方便以后修改和比较。
-CHUNK_SIZE = 600
+CHUNK_SIZE = 500
 CHUNK_OVERLAP = 80
 
 # 记录当前切分方案的版本。
