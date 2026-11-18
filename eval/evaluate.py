@@ -1,4 +1,4 @@
-"""对比 MedQA 开发集上的闭卷、纯向量检索和向量检索加重排。"""
+"""对比 MedQA 开发集上的闭卷、纯向量、向量加重排和混合检索。"""
 
 import argparse
 import json
@@ -9,13 +9,14 @@ from openai import APIError, AuthenticationError, OpenAI, PermissionDeniedError
 
 from config import DATA_DIR, settings
 from rag_modules.dense_retriever import open_textbook_index, search_textbooks
+from rag_modules.hybrid_retriever import fuse_rankings
 from rag_modules.reranker import load_reranker, rerank_chunks
 
 DEV_FILE = DATA_DIR / "processed" / "medqa" / "dev.jsonl"
-# 两种 RAG 模式都只把前 3 段交给生成模型。重排模式多召回候选，
-# 目的是让重排模型决定这 3 个名额给谁，避免直接增加模型看到的段落数。
+# 所有 RAG 模式最多给模型 3 段。扩大候选范围只影响这 3 段的选取方式。
 EVIDENCE_TOP_K = 3
 RERANK_CANDIDATE_TOP_K = 20
+HYBRID_BRANCH_TOP_K = 20
 
 
 def predict_choice(client, question, options, evidence=()):
@@ -54,10 +55,17 @@ def main():
         "--limit", type=int, default=50, help="未指定题目 ID 时，读取开发集前多少道题"
     )
     parser.add_argument("--mode", choices=["closed-book", "rag"], default="closed-book")
-    parser.add_argument(
+    # 把混合和重排设为互斥开关，本轮可以单独测每项改动的效果。
+    retrieval_option = parser.add_mutually_exclusive_group()
+    retrieval_option.add_argument(
         "--rerank",
         action="store_true",
         help=f"先召回 {RERANK_CANDIDATE_TOP_K} 段，再重排取前 {EVIDENCE_TOP_K} 段",
+    )
+    retrieval_option.add_argument(
+        "--hybrid",
+        action="store_true",
+        help=f"向量与 BM25 各召回 {HYBRID_BRANCH_TOP_K} 段，再用 RRF 取前 {EVIDENCE_TOP_K} 段",
     )
     parser.add_argument(
         "--question-id",
@@ -71,6 +79,8 @@ def main():
         parser.error("--limit 必须是正整数")
     if args.rerank and args.mode != "rag":
         parser.error("--rerank 需要搭配 --mode rag")
+    if args.hybrid and args.mode != "rag":
+        parser.error("--hybrid 需要搭配 --mode rag")
     if not settings.llm_api_key:
         raise SystemExit("项目 .env 缺少 LLM_API_KEY")
 
@@ -86,7 +96,7 @@ def main():
             if missing_ids:
                 parser.error(f"开发集里找不到题目：{', '.join(sorted(missing_ids))}")
         else:
-            # 纯向量和重排使用相同的 --limit，就会取到同一批题。
+            # 各模式使用相同的 --limit，就会取到同一批题。
             questions = list(islice(records, args.limit))
 
     if not questions:
@@ -98,7 +108,21 @@ def main():
 
     # 模型权重只在启用重排时加载一次，所有题目共用它。
     reranker = load_reranker() if args.rerank else None
-    mode_name = "rag-rerank" if args.rerank else args.mode
+    bm25_retriever = None
+    mode_name = args.mode
+    dense_top_k = EVIDENCE_TOP_K
+    if args.rerank:
+        mode_name = "rag-rerank"
+        dense_top_k = RERANK_CANDIDATE_TOP_K
+    elif args.hybrid:
+        # 只在混合模式导入分词依赖，并在循环外建一次 BM25 索引。
+        # 后续每题直接用这个索引查词，不会重新处理所有教材。
+        from rag_modules.sparse_retriever import BM25Retriever
+
+        print("正在分词并构建教材 BM25 索引…", flush=True)
+        bm25_retriever = BM25Retriever()
+        mode_name = "rag-hybrid"
+        dense_top_k = HYBRID_BRANCH_TOP_K
     retrieval_context = (
         open_textbook_index() if args.mode == "rag" else nullcontext((None, None))
     )
@@ -119,10 +143,25 @@ def main():
                         milvus,
                         model,
                         record["question"],
-                        top_k=RERANK_CANDIDATE_TOP_K if args.rerank else EVIDENCE_TOP_K,
+                        top_k=dense_top_k,
                     )
                     evidence = candidates
-                    if args.rerank:
+                    if bm25_retriever is not None:
+                        # 两路都只用题干检索。融合后只把前 3 个块交给模型，
+                        # 日志里的两个名次可以帮我们判断哪一路找到了这个块。
+                        sparse_hits = bm25_retriever.search(
+                            record["question"], top_k=HYBRID_BRANCH_TOP_K
+                        )
+                        evidence = fuse_rankings(candidates, sparse_hits, top_k=EVIDENCE_TOP_K)
+                        selected = [
+                            (chunk["chunk_id"], chunk["dense_rank"], chunk["bm25_rank"])
+                            for chunk in evidence
+                        ]
+                        print(
+                            f"{record['id']} 入模证据（块 ID，向量名次，BM25 名次） {selected}",
+                            flush=True,
+                        )
+                    elif args.rerank:
                         # 原名次从 1 开始，便于看哪些段落由后面进入了前三。
                         original_ranks = {
                             chunk["chunk_id"]: rank
@@ -140,7 +179,7 @@ def main():
                             flush=True,
                         )
 
-                # 三种模式共用生成和评分规则。标准答案留在下方评分时读取。
+                # 各模式共用生成和评分规则。标准答案留在下方评分时读取。
                 prediction = predict_choice(
                     client, record["question"], record["options"], evidence
                 )
