@@ -1,11 +1,12 @@
 # ============================================================
-# ecommerce_agentic_rag 依赖清单（Python 3.11）
+# medical_agentic_rag 依赖清单（Python 3.11）
 # 安装：pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 # ============================================================
 
 # ---------- 基础 ----------
 python-dotenv>=1.0.0
 pydantic>=2.0.0
+pydantic-settings>=2.0.0
 numpy>=1.24.0,<2.3
 pandas>=2.0.0
 tqdm>=4.64.0
@@ -14,29 +15,30 @@ requests>=2.28.0
 # ---------- 大模型调用（OpenAI 兼容协议：Qwen / DeepSeek / Kimi / GLM 均可）----------
 openai>=1.86.0,<2.0.0
 
-# ---------- Agent 编排（LangGraph + LangChain Core）----------
-langchain-core>=0.3.71,<0.4
-langchain-community>=0.3.27,<0.4
-langchain-text-splitters>=0.3.8,<0.4
-langchain-huggingface>=0.3.1,<0.4
-langgraph>=0.2.60,<0.7
+# ---------- Agent 编排与 RAG 引擎（LlamaIndex Workflows + OpenAILike）----------
+llama-index-core>=0.12.0,<0.13
+llama-index-workflows>=1.0.0,<2.0
+llama-index-llms-openai-like>=0.3.0,<0.5
+# 归档基线（archive/langgraph_cmedteb_rag/）若需复现可额外安装 langgraph>=0.2.60,<0.7
 
 # ---------- 本地模型：Embedding(bge-small-zh) + Reranker(bge-reranker-base) ----------
-torch==2.6.0
-sentence-transformers>=3.0.0
-transformers>=4.40.0
-huggingface-hub>=0.33.4
+# 兼容 PyTorch 2.5.1 的 CUDA 构建和原有的 2.6.0 环境。
+# GPU 环境先安装或继承对应的 CUDA 版 PyTorch，再安装此清单。
+torch>=2.5.1,<2.7
+sentence-transformers==5.7.0
+transformers==4.57.6
+huggingface-hub>=0.34.0,<1
 
 # ---------- 存储与检索 ----------
-neo4j>=5.18.0,<6.0
 pymilvus==2.5.11
 rank-bm25>=0.2.2
 jieba>=0.42.1
 
-# ---------- 评测（Step 6）----------
-llama-index-core>=0.12.0,<0.13
-llama-index-llms-openai-like>=0.3.0,<0.5
-
-# ---------- 交互界面与测试（Step 6）----------
+# ---------- 服务接口、交互界面与测试 ----------
+fastapi>=0.115.0
+uvicorn>=0.30.0
+httpx>=0.27.0
 streamlit>=1.35.0
 pytest>=8.0.0
+# 如需运行 RAGAS 忠实度评测（eval/evaluate_cmedteb_faithfulness.py），请携带版本上限安装以防升级冲突：
+# pip install "ragas==0.4.4" "openai>=1.86.0,<2.0.0" "huggingface-hub>=0.34.0,<1.0"

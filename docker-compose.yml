@@ -1,38 +1,13 @@
 # ============================================================
-# 一键启动：docker compose up -d
-#   - Neo4j 5.18 (+APOC)      : http://localhost:7474  bolt://localhost:7687
+# 一键启动：docker compose up -d milvus
 #   - Milvus 2.5 Standalone   : localhost:19530  (依赖 etcd + minio)
-# 数据持久化目录：./volumes/（已被 .gitignore 忽略）
-# 容器名统一加 ecom- 前缀，避免与 all-in-rag 的旧容器冲突
+#   - MinIO Console           : http://localhost:9001
+# 数据持久化目录：./volumes/（已被 .gitignore 忽略，重建容器不会丢失向量数据）
 # ============================================================
 services:
-  neo4j:
-    image: neo4j:5.18
-    container_name: ecom-neo4j
-    ports:
-      - "7474:7474"
-      - "7687:7687"
-    environment:
-      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-ecommerce123}
-      NEO4J_PLUGINS: '["apoc"]'
-      NEO4J_dbms_security_allow__csv__import__from__file__urls: "true"
-      NEO4J_apoc_import_file_enabled: "true"
-      NEO4J_apoc_import_file_use__neo4j__config: "true"
-    volumes:
-      - ./volumes/neo4j/data:/data
-      - ./volumes/neo4j/logs:/logs
-      - ./volumes/neo4j/plugins:/plugins
-      - ./data/cypher:/import          # Step 2：CSV 与 Cypher 导入脚本放这里
-    healthcheck:
-      test: ["CMD", "cypher-shell", "-u", "neo4j", "-p", "${NEO4J_PASSWORD:-ecommerce123}", "RETURN 1"]
-      interval: 15s
-      timeout: 10s
-      retries: 10
-    restart: unless-stopped
-
   etcd:
     image: quay.io/coreos/etcd:v3.5.16
-    container_name: ecom-milvus-etcd
+    container_name: cmedteb-milvus-etcd
     environment:
       - ETCD_AUTO_COMPACTION_MODE=revision
       - ETCD_AUTO_COMPACTION_RETENTION=1000
@@ -48,8 +23,8 @@ services:
       retries: 3
 
   minio:
-    image: minio/minio:RELEASE.2023-03-20T20-16-18Z
-    container_name: ecom-milvus-minio
+    image: milvusdb/minio:RELEASE.2024-12-18T13-15-44Z
+    container_name: cmedteb-milvus-minio
     environment:
       MINIO_ACCESS_KEY: minioadmin
       MINIO_SECRET_KEY: minioadmin
@@ -66,7 +41,7 @@ services:
 
   milvus:
     image: milvusdb/milvus:v2.5.14
-    container_name: ecom-milvus-standalone
+    container_name: cmedteb-milvus-standalone
     command: ["milvus", "run", "standalone"]
     security_opt:
       - seccomp:unconfined
@@ -90,4 +65,4 @@ services:
 
 networks:
   default:
-    name: ecom-rag-net
+    name: cmedteb-rag-net

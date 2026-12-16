@@ -1,1 +1,1 @@
-"""Evaluation package for ecommerce_agentic_rag."""
+"""CMedTEB 医学知识库 RAG 检索、重排、生成与忠实度评测包。"""

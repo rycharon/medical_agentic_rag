@@ -1,1 +1,1 @@
-"""Test package for ecommerce_agentic_rag."""
+"""Test package for medical_agentic_rag."""

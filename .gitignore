@@ -10,13 +10,20 @@ __pycache__/
 # Docker 持久化数据
 volumes/
 
-# 本地模型缓存 / 运行产物
+# 本地模型缓存 / 运行产物 / 数据集与大体积评测日志
 models/
+logs/
+data/cmedteb/
+eval/results/
 *.log
+!archive/medqa_textbook_rag/eval/*.log
 eval/evaluation_report.md
 
-# 旧版本归档（仅本地参考）
+# 旧版本归档（保留代码与说明，忽略大型语料/切块数据）
 _archive/
+archive/medqa_textbook_rag/data/
+archive/medqa_textbook_rag/data_clean/
+archive/medqa_textbook_rag/medical_book_zh.json
 
 # IDE
 .vscode/

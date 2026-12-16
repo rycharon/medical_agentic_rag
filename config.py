@@ -19,9 +19,7 @@ from pydantic import Field
 # 项目根目录与核心子目录路径定义
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
-DOCS_DIR = DATA_DIR / "docs"
-RAW_DIR = DATA_DIR / "raw"
-CYPHER_DIR = DATA_DIR / "cypher"
+CMEDTEB_DIR = DATA_DIR / "cmedteb"
 
 
 class Settings(BaseSettings):
@@ -41,42 +39,41 @@ class Settings(BaseSettings):
     llm_temperature: float = Field(default=0.1, description="采样温度，检索与合规质检任务建议设置低温度以减少幻觉")
 
     # --------------------------------------------------------------------------
-    # 2. 图数据库配置 (Neo4j 5.x)
-    # --------------------------------------------------------------------------
-    neo4j_uri: str = Field(default="bolt://localhost:7687", description="Neo4j Bolt 协议连接地址")
-    neo4j_user: str = Field(default="neo4j", description="Neo4j 数据库账号")
-    neo4j_password: str = Field(default="ecommerce123", description="Neo4j 数据库密码（至少8位）")
-
-    # --------------------------------------------------------------------------
-    # 3. 向量数据库配置 (Milvus 2.5 Standalone)
+    # 2. 向量数据库配置 (Milvus 2.5 Standalone)
     # --------------------------------------------------------------------------
     milvus_host: str = Field(default="localhost", description="Milvus 服务宿主机地址")
     milvus_port: str = Field(default="19530", description="Milvus gRPC 通信端口")
-    milvus_collection_name: str = Field(default="ecom_3c_knowledge", description="3C 知识库与售后政策集合名称")
+    milvus_index_type: str = Field(default="HNSW", description="Milvus 稠密向量索引类型：HNSW 或 FLAT")
+    milvus_hnsw_m: int = Field(default=16, description="HNSW 每个节点最大连接数 M")
+    milvus_hnsw_ef_construction: int = Field(default=200, description="HNSW 建索引时的候选池大小 efConstruction")
+    milvus_hnsw_ef: int = Field(default=128, description="HNSW 查询探索深度 ef（运行时自动保证 >= top_k）")
 
     # --------------------------------------------------------------------------
-    # 4. 本地嵌入与精排模型配置
+    # 3. 本地嵌入与精排模型配置
     # --------------------------------------------------------------------------
-    # 向量化模型：采用轻量且针对中文语义优化的 bge-small-zh-v1.5（512维，CPU毫秒级推理）
+    # 向量化模型：采用轻量且针对中文语义优化的 bge-small-zh-v1.5（512维）
     embedding_model_name: str = Field(default="BAAI/bge-small-zh-v1.5", description="文本稠密向量化模型名称或本地路径")
     embedding_dim: int = Field(default=512, description="稠密向量维度")
 
-    # 重排模型：采用 Cross-Encoder 架构的 bge-reranker-base 进行 Query-Doc 深度交互打分
-    reranker_model_name: str = Field(default="BAAI/bge-reranker-base", description="交叉编码重排模型名称或本地路径")
+    # 重排模型：默认使用 BAAI/bge-reranker-v2-m3 并在 CUDA 上启用 FP16 半精度
+    reranker_model_name: str = Field(
+        default="BAAI/bge-reranker-v2-m3",
+        description="交叉编码重排模型名称或本地路径",
+    )
+    reranker_fp16: bool = Field(
+        default=True,
+        description="在 CUDA 设备上是否以 FP16 半精度加载重排模型",
+    )
     device: str = Field(default="cpu", description="推理硬件设备：cpu 或 cuda")
 
     # --------------------------------------------------------------------------
-    # 5. 混合检索与状态机超参数
+    # 4. 混合检索与工作流默认超参数
     # --------------------------------------------------------------------------
-    dense_top_k: int = Field(default=10, description="Milvus 稠密向量检索初筛候选数")
-    sparse_top_k: int = Field(default=10, description="BM25 稀疏词法检索初筛候选数")
     rrf_k: int = Field(default=60, description="RRF 倒数排名融合平滑常数")
-    rerank_top_n: int = Field(default=4, description="BGE 重排精选出的文档块数量")
-    parent_doc_top_n: int = Field(default=2, description="自动回填的父文档全文数量")
-    max_agent_iterations: int = Field(default=2, description="LangGraph 检索自省与诊断式改写的最大重试轮次")
+    max_agent_iterations: int = Field(default=2, description="Agentic Workflow 检索自省与诊断式改写的最大重试轮次")
 
     # --------------------------------------------------------------------------
-    # 6. 国内镜像源与环境加速
+    # 5. 国内镜像源与环境加速
     # --------------------------------------------------------------------------
     hf_endpoint: str = Field(default="https://hf-mirror.com", description="Hugging Face 国内加速镜像地址")
 

@@ -4,8 +4,10 @@
 RRF_K = 60
 
 
-def fuse_rankings(dense_hits: list[dict], bm25_hits: list[dict], top_k: int) -> list[dict]:
-    """按 chunk_id 合并两路候选，再按 RRF 得分选出最靠前的段落。"""
+def fuse_rankings(
+    dense_hits: list[dict], bm25_hits: list[dict], top_k: int, *, id_field: str = "chunk_id"
+) -> list[dict]:
+    """按指定 ID 合并候选，再按 RRF 得分排序。"""
     candidates = {}
 
     # 向量相似度和 BM25 分数的范围不同。RRF 只用名次，每路按
@@ -13,7 +15,7 @@ def fuse_rankings(dense_hits: list[dict], bm25_hits: list[dict], top_k: int) -> 
     for rank_field, hits in (("dense_rank", dense_hits), ("bm25_rank", bm25_hits)):
         for rank, hit in enumerate(hits, start=1):
             candidate = candidates.setdefault(
-                hit["chunk_id"],
+                hit[id_field],
                 {**hit, "dense_rank": None, "bm25_rank": None, "rrf_score": 0.0},
             )
             # 同一条记录在一路里最多计一次，保留它出现的最靠前名次。
